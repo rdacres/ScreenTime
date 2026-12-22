@@ -129,7 +129,6 @@ async function loadDetails(id) {
   currentShowId = id;
   lastAction = 'details';
 
- 
   allEpisodes = [];
   document.getElementById('episodeList').innerHTML = '';
   document.getElementById('totalRuntime').textContent = '0';
@@ -276,8 +275,9 @@ function drawChart(episodes) {
   ctx.font = '14px Arial';
   ctx.fillText('Episodes per Season', 12, 20);
 
-  const barWidth = 40;
-  const gap = 20;
+  const gap = seasons.length > 12 ? 6 : 20;
+  const availableWidth = canvas.width - 40;
+  const barWidth = Math.max(12, (availableWidth - gap * (seasons.length - 1)) / seasons.length);
   const baseY = 185;
   const maxBarHeight = 125;
 
@@ -291,9 +291,9 @@ function drawChart(episodes) {
     ctx.fillRect(x, y, barWidth, barHeight);
 
     ctx.fillStyle = '#111827';
-    ctx.font = '12px Arial';
-    ctx.fillText(String(count), x + 12, y - 6);
-    ctx.fillText(`S${season}`, x + 10, 205);
+    ctx.font = seasons.length > 12 ? '10px Arial' : '12px Arial';
+    ctx.fillText(String(count), x + 2, y - 6);
+    ctx.fillText(`S${season}`, x + 1, 205);
   });
 
   chartText.textContent =

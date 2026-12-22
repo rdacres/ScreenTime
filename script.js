@@ -128,6 +128,16 @@ function renderSearchResults(results) {
 async function loadDetails(id) {
   currentShowId = id;
   lastAction = 'details';
+
+ 
+  allEpisodes = [];
+  document.getElementById('episodeList').innerHTML = '';
+  document.getElementById('totalRuntime').textContent = '0';
+  document.getElementById('epCount').textContent = '0';
+  document.getElementById('chartText').textContent = '';
+  seasonFilterEl.innerHTML = '<option value="all">All Seasons</option>';
+  detailsEl.classList.add('d-none');
+
   statusEl.textContent = 'Loading show details and episodes...';
   retryBtn.classList.add('d-none');
 
@@ -192,6 +202,7 @@ async function loadDetails(id) {
   } catch (err) {
     statusEl.textContent = 'Could not load show details. Try again.';
     retryBtn.classList.remove('d-none');
+    detailsEl.classList.add('d-none');
   }
 }
 
@@ -239,7 +250,7 @@ function renderEpisodes(filtered) {
   });
 }
 
-function drawChart(filtered) {
+function drawChart(episodes) {
   const canvas = document.getElementById('seasonChart');
   const ctx = canvas.getContext('2d');
   const chartText = document.getElementById('chartText');
@@ -247,7 +258,7 @@ function drawChart(filtered) {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
 
   const counts = {};
-  filtered.forEach((ep) => {
+  episodes.forEach((ep) => {
     counts[ep.season] = (counts[ep.season] || 0) + 1;
   });
 
@@ -294,7 +305,7 @@ function drawChart(filtered) {
 function updateView() {
   const filtered = getFilteredEpisodes();
   renderEpisodes(filtered);
-  drawChart(filtered);
+  drawChart(allEpisodes);
 }
 
 seasonFilterEl.addEventListener('change', updateView);
